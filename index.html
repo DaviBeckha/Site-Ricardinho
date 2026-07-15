@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ricardinho ACF — Potência não é sorte. É engenharia.</title>
+<meta name="description" content="Projetos automotivos, acertos em dinamômetro, conteúdo técnico e bastidores da ACF Performance. O site oficial do Ricardinho ACF.">
+<meta property="og:title" content="Ricardinho ACF">
+<meta property="og:description" content="Projetos, acertos, testes e histórias de quem vive o mundo automotivo todos os dias.">
+<meta property="og:image" content="/images/svj.jpg">
+<link rel="icon" href="/images/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0B0B;--panel:#111;--line:#1d1d1d;--red:#E62429;--orange:#FF4D00;--orange-soft:#FF6A33;--text:#F5F5F5;--muted:#9A9A9A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Barlow,system-ui,sans-serif}
+img{display:block;max-width:100%}
+a{color:var(--red);text-decoration:none}
+a:hover{color:var(--orange)}
+.cond{font-family:'Barlow Condensed',sans-serif}
+.btn{display:inline-block;background:var(--red);color:#fff;font:600 15px Barlow,sans-serif;padding:14px 26px;border-radius:4px;border:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--orange);color:#fff}
+.btn-ghost{display:inline-block;background:#ffffff14;border:1px solid #ffffff2e;color:#fff;font:600 15px Barlow,sans-serif;padding:14px 26px;border-radius:4px;transition:border-color .2s}
+.btn-ghost:hover{border-color:#fff;color:#fff}
+.btn-outline{display:inline-block;border:1px solid #2c2c2c;color:#c9c9c9;font:600 14px Barlow,sans-serif;padding:11px 20px;border-radius:4px;transition:.2s}
+.btn-outline:hover{border-color:var(--red);color:#fff}
+.kicker{font:600 13px Barlow,sans-serif;color:var(--orange-soft);letter-spacing:.1em;text-transform:uppercase}
+.h2{font:800 46px/1.05 'Barlow Condensed',sans-serif;margin:0 0 8px}
+.lead{font:400 16px Barlow,sans-serif;color:var(--muted);margin:0}
+.wrap{padding-left:40px;padding-right:40px}
+/* header */
+header{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 40px;background:rgba(11,11,11,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px}
+.brand img{width:34px;height:34px;border-radius:5px;object-fit:cover}
+.brand span{font:800 19px 'Barlow Condensed',sans-serif;color:var(--text);letter-spacing:.05em}
+.brand b{color:var(--red)}
+nav.main{display:flex;gap:26px;font:500 14px Barlow,sans-serif}
+nav.main a{color:#c9c9c9}
+nav.main a:hover{color:#fff}
+.menu-btn{display:none;background:none;border:1px solid #2c2c2c;border-radius:4px;color:#fff;font-size:20px;padding:6px 12px;cursor:pointer}
+/* hero */
+.hero{position:relative;min-height:640px;display:flex;align-items:flex-end;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.4) 0%,rgba(11,11,11,.13) 40%,rgba(11,11,11,.96) 96%)}
+.hero .inner{position:relative;padding:0 40px 72px;max-width:860px}
+.hero h1{font:800 76px/1 'Barlow Condensed',sans-serif;margin:0 0 18px;letter-spacing:.005em}
+.hero h1 b{color:var(--red);font-weight:800}
+.hero p{font:400 19px/1.55 Barlow,sans-serif;color:#c9c9c9;margin:0 0 30px;max-width:540px;text-wrap:pretty}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+/* stats */
+.stats{display:flex;justify-content:space-between;gap:24px;padding:34px 40px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.stats>div>strong{display:block;font:800 38px 'Barlow Condensed',sans-serif}
+.stats>div>span{font:400 14px Barlow,sans-serif;color:var(--muted)}
+.stats .hl{color:var(--red)}
+/* sections */
+section.pad{padding:80px 40px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px;gap:24px;flex-wrap:wrap}
+/* projects */
+.proj-grid{display:grid;grid-template-columns:1.45fr 1fr;grid-template-rows:300px 300px;gap:16px}
+.proj{position:relative;overflow:hidden;border-radius:6px;display:block}
+.proj.big{grid-row:span 2}
+.proj img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.proj:hover img{transform:scale(1.03)}
+.proj .info{position:absolute;inset:auto 0 0 0;padding:110px 26px 24px;background:linear-gradient(transparent,rgba(0,0,0,.9))}
+.proj .tag{font:600 12px Barlow,sans-serif;color:var(--orange-soft);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.proj .name{font:800 32px 'Barlow Condensed',sans-serif;color:#fff}
+.proj.small .info{padding:70px 22px 20px}
+.proj.small .name{font-size:24px}
+.proj .desc{font:400 14px/1.5 Barlow,sans-serif;color:#c9c9c9;margin:8px 0 0;max-width:460px}
+/* videos */
+.videos{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.vid-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+.vid-main{position:relative;border-radius:6px;overflow:hidden;display:block;aspect-ratio:16/9}
+.vid-main img{width:100%;height:100%;object-fit:cover;filter:brightness(.78)}
+.vid-main .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.vid-main .play div{width:66px;height:66px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;padding-left:4px}
+.vid-main .info{position:absolute;inset:auto 0 0 0;padding:80px 24px 20px;background:linear-gradient(transparent,rgba(0,0,0,.92))}
+.vid-main .title{font:800 26px 'Barlow Condensed',sans-serif;color:#fff}
+.vid-main .meta,.vid-item .meta{font:400 13px Barlow,sans-serif;color:var(--muted);margin-top:6px}
+.vid-list{display:flex;flex-direction:column;gap:14px}
+.vid-item{display:flex;gap:14px;background:#161616;border-radius:6px;padding:10px;align-items:center;transition:background .2s}
+.vid-item:hover{background:#1c1c1c}
+.vid-item img,.vid-item .thumb{width:140px;height:82px;object-fit:cover;border-radius:4px;flex:none}
+.vid-item .thumb{background:repeating-linear-gradient(45deg,#1e1e1e 0 12px,#181818 12px 24px);display:flex;align-items:center;justify-content:center;font:400 11px monospace;color:#666}
+.vid-item .t{font:600 15px/1.3 Barlow,sans-serif;color:var(--text)}
+.vid-item .meta{font-size:12px;color:#8a8a8a;margin-top:4px}
+/* knowledge */
+.know-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.know{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px}
+.know h3{font:700 17px Barlow,sans-serif;margin:0 0 8px}
+.know p{font:400 14px/1.5 Barlow,sans-serif;color:var(--muted);margin:0}
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;background:var(--panel);border-top:1px solid var(--line)}
+.about img{width:100%;height:100%;min-height:520px;object-fit:cover}
+.about .txt{padding:72px 56px;display:flex;flex-direction:column;justify-content:center}
+.about blockquote{margin:0 0 28px;padding-left:18px;border-left:3px solid var(--red);font:600 21px/1.4 Barlow,sans-serif;font-style:italic;color:var(--text)}
+.link-u{font:600 14px Barlow,sans-serif;color:#fff;border-bottom:2px solid var(--red);padding-bottom:3px;width:fit-content}
+.link-u:hover{color:var(--orange)}
+/* acf */
+.acf{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.acf ul{margin:0 0 30px;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;font:500 15px Barlow,sans-serif;color:#d5d5d5}
+.acf .photo{width:100%;height:420px;object-fit:cover;border-radius:6px}
+/* courses */
+.courses{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.course{background:#161616;border:1px solid #222;border-radius:6px;padding:28px;transition:border-color .2s}
+.course:hover{border-color:#3a3a3a}
+.course .lvl{font:600 12px Barlow,sans-serif;color:var(--orange-soft);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
+.course .name{font:800 24px 'Barlow Condensed',sans-serif;margin-bottom:10px}
+.course p{font:400 14px/1.5 Barlow,sans-serif;color:var(--muted);margin:0 0 20px}
+/* partners */
+.partners{text-align:center}
+.logos{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:44px}
+.logos div{width:170px;height:64px;border:1px solid #222;border-radius:5px;display:flex;align-items:center;justify-content:center;font:400 11px monospace;color:#555;transition:.2s}
+.logos div:hover{border-color:var(--red);color:var(--muted)}
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1.2fr;border-top:1px solid var(--line)}
+.newsletter{padding:64px 48px;background:#141010}
+.newsletter form{display:flex;flex-direction:column;gap:10px;max-width:380px}
+.commercial{padding:64px 48px;background:#0e0e0e}
+.commercial form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input,textarea{background:#151515;border:1px solid #242424;border-radius:4px;color:var(--text);font:400 13px Barlow,sans-serif;padding:12px 14px;outline:none;width:100%}
+input:focus,textarea:focus{border-color:var(--red)}
+.newsletter input{background:var(--bg);border-color:#2c2320;font-size:14px;padding:13px 15px}
+textarea{resize:none;grid-column:span 2}
+.span2{grid-column:span 2}
+.wa{display:inline-block;border:1px solid #1d4a2a;border-radius:4px;color:#4cd07d;font:600 13px Barlow,sans-serif;padding:13px 22px}
+.wa:hover{border-color:#4cd07d;color:#4cd07d}
+/* footer */
+footer{padding:52px 40px 28px;background:#080808;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:36px}
+.foot-col{display:flex;flex-direction:column;gap:9px;font:400 13px Barlow,sans-serif}
+.foot-col span{font:600 12px Barlow,sans-serif;color:#666;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.foot-col a{color:var(--muted)}
+.foot-col a:hover{color:#fff}
+.copy{border-top:1px solid #1a1a1a;padding-top:18px;font:400 12px Barlow,sans-serif;color:#555}
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+/* mobile */
+@media (max-width:960px){
+  nav.main{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#0e0e0e;border-bottom:1px solid var(--line);padding:8px 0}
+  nav.main.open{display:flex}
+  nav.main a{padding:14px 24px;border-top:1px solid var(--line)}
+  .menu-btn{display:block}
+  header .cta-head{display:none}
+  .hero h1{font-size:52px}
+  .hero .inner{padding:0 24px 56px}
+  .wrap,section.pad,header,footer{padding-left:24px;padding-right:24px}
+  .stats{padding:28px 24px;gap:18px}
+  .stats>div>strong{font-size:30px}
+  .proj-grid{grid-template-columns:1fr;grid-template-rows:auto}
+  .proj{height:280px}
+  .proj.big{grid-row:auto;height:340px}
+  .vid-grid,.know-grid,.course-grid,.about,.acf,.contact,.foot-grid{grid-template-columns:1fr}
+  .know-grid{grid-template-columns:1fr 1fr}
+  .about img{min-height:360px}
+  .h2{font-size:36px}
+  .newsletter,.commercial{padding:48px 24px}
+}
+@media (max-width:560px){.know-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#topo"><img src="images/logo.jpg" alt="ACF"><span>RICARDINHO <b>ACF</b></span></a>
+  <nav class="main" id="menu">
+    <a href="#projetos">Projetos</a>
+    <a href="#videos">Vídeos</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#acf">ACF Performance</a>
+    <a href="#cursos">Cursos</a>
+    <a href="#parceiros">Parceiros</a>
+  </nav>
+  <a class="btn cta-head" style="font-size:13px;padding:11px 20px" href="#contato">Fale com a equipe</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+</header>
+
+<section class="hero" id="topo">
+  <img src="images/svj.jpg" alt="Aventador SVJ no dinamômetro da ACF">
+  <div class="shade"></div>
+  <div class="inner">
+    <div class="kicker" style="margin-bottom:14px">Preparação · Dinamômetro · Conteúdo técnico</div>
+    <h1>POTÊNCIA NÃO É SORTE.<br><b>É ENGENHARIA.</b></h1>
+    <p>Projetos, acertos, testes e histórias de quem vive o mundo automotivo todos os dias — direto da oficina.</p>
+    <div class="ctas">
+      <a class="btn" href="#projetos">Conheça os projetos</a>
+      <a class="btn-ghost" href="https://youtube.com/@acfperformance" target="_blank" rel="noopener">▶&nbsp; Assista ao canal</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats reveal">
+  <div><strong data-count="15" data-suffix=" anos">0 anos</strong><span>de oficina e acerto</span></div>
+  <div><strong data-count="400" data-prefix="+">0</strong><span>projetos entregues</span></div>
+  <div><strong data-count="2000" data-prefix="+" data-format="pt">0</strong><span>passagens de dyno</span></div>
+  <div><strong class="hl">1,2 mi</strong><span>de views no canal</span></div>
+  <div><strong data-count="120" data-suffix=" mil">0</strong><span>seguidores</span></div>
+</section>
+
+<section class="pad" id="projetos">
+  <div class="sec-head reveal">
+    <div>
+      <h2 class="h2">PROJETOS QUE FIZERAM HISTÓRIA</h2>
+      <p class="lead" style="max-width:520px">Cada carro que passa pela oficina vira uma história. Esses são alguns dos que mais deram trabalho — e orgulho.</p>
+    </div>
+    <a class="btn-outline" href="#projetos">Ver todos os projetos</a>
+  </div>
+  <div class="proj-grid reveal">
+    <a class="proj big" href="#projetos">
+      <img src="images/svj.jpg" alt="Lamborghini Aventador SVJ">
+      <div class="info">
+        <div class="tag">Lamborghini Aventador SVJ · acerto em dyno</div>
+        <div class="name">SVJ NO ROLO: V12 ASPIRADO, 770+ CV</div>
+        <p class="desc">Medição honesta, acerto fino e labareda na saída. Um dos dias mais barulhentos da história da oficina.</p>
+      </div>
+    </a>
+    <a class="proj small" href="#projetos">
+      <img src="images/bmw.jpg" alt="BMW M3 F80">
+      <div class="info">
+        <div class="tag">BMW M3 F80 · Stage 2</div>
+        <div class="name">560 CV COM CARA DE ORIGINAL</div>
+      </div>
+    </a>
+    <a class="proj small" href="#projetos">
+      <img src="images/jetta.jpg" alt="VW Jetta GLI">
+      <div class="info">
+        <div class="tag">VW Jetta GLI · Stage 3</div>
+        <div class="name">420 CV DE CARRO DE USO DIÁRIO</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="pad videos" id="videos">
+  <div class="sec-head reveal">
+    <div>
+      <h2 class="h2">DIRETO DA OFICINA</h2>
+      <p class="lead">O que rolou por aqui nas últimas semanas.</p>
+    </div>
+    <a class="btn-outline" href="https://youtube.com/@acfperformance" target="_blank" rel="noopener">Ver todos os vídeos</a>
+  </div>
+  <div class="vid-grid reveal">
+    <a class="vid-main" href="https://youtube.com/@acfperformance" target="_blank" rel="noopener">
+      <img src="images/svj.jpg" alt="Vídeo: SVJ no dyno">
+      <div class="play"><div>▶</div></div>
+      <div class="info">
+        <div class="title">AVENTADOR SVJ SOLTANDO FOGO NO DYNO</div>
+        <div class="meta">Dyno day · 18:32 · 214 mil views · há 3 dias</div>
+      </div>
+    </a>
+    <div class="vid-list">
+      <a class="vid-item" href="https://youtube.com/@acfperformance" target="_blank" rel="noopener">
+        <img src="images/bmw.jpg" alt="">
+        <div><div class="t">M3 F80 Stage 2 — quanto rendeu no rolo?</div><div class="meta">12:47 · 98 mil views</div></div>
+      </a>
+      <a class="vid-item" href="https://youtube.com/@acfperformance" target="_blank" rel="noopener">
+        <img src="images/jetta.jpg" alt="">
+        <div><div class="t">Jetta GLI Stage 3 — o acerto completo</div><div class="meta">18:03 · 140 mil views</div></div>
+      </a>
+      <a class="vid-item" href="https://youtube.com/@acfperformance" target="_blank" rel="noopener">
+        <div class="thumb">thumb</div>
+        <div><div class="t">Remap de ECU: o que muda de verdade</div><div class="meta">24:10 · 210 mil views</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="pad">
+  <div class="reveal">
+    <h2 class="h2">MAIS DO QUE POTÊNCIA</h2>
+    <p class="lead" style="max-width:560px;margin-bottom:36px">Oficina é sistema. Cada área abaixo faz parte do mesmo processo que transforma projeto em resultado medido.</p>
+  </div>
+  <div class="know-grid reveal">
+    <div class="know"><h3>Preparação de motores</h3><p>Do forjado ao acerto: motor feito pra durar em potência alta.</p></div>
+    <div class="know"><h3>Remapeamento de ECU</h3><p>Calibração própria, mapa por mapa, com log e critério.</p></div>
+    <div class="know"><h3>Dinamômetro</h3><p>Número de verdade, medido no rolo — não em post de rede social.</p></div>
+    <div class="know"><h3>Diagnóstico</h3><p>Achar o problema que ninguém achou é metade do trabalho.</p></div>
+    <div class="know"><h3>Projetos especiais</h3><p>Builds fora da curva, do conceito à entrega.</p></div>
+    <div class="know"><h3>Engenharia automotiva</h3><p>A teoria por trás de cada decisão de bancada.</p></div>
+    <div class="know"><h3>Conteúdo técnico</h3><p>Explicado como se explica na oficina, sem enrolação.</p></div>
+    <div class="know"><h3>Testes e avaliações</h3><p>Peça boa e peça cara nem sempre são a mesma coisa.</p></div>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <img src="images/ricardo.jpg" alt="Ricardinho">
+  <div class="txt reveal">
+    <div class="kicker" style="margin-bottom:12px">Sobre o Ricardinho</div>
+    <h2 class="h2" style="font-size:48px;margin-bottom:20px">DA OFICINA PARA O MUNDO.</h2>
+    <p style="font:400 16px/1.7 Barlow,sans-serif;color:#b5b5b5;margin:0 0 24px;text-wrap:pretty">Uma vida dedicada a entender máquinas, resolver problemas e transformar projetos em experiências que ficam marcadas na história automotiva. O canal nasceu pra mostrar o que acontece de verdade dentro de uma oficina de alta performance — com acerto, erro e número medido.</p>
+    <blockquote>"Não basta fazer potência. O projeto precisa funcionar."</blockquote>
+    <a class="link-u" href="#sobre">Conheça a história completa →</a>
+  </div>
+</section>
+
+<section class="pad acf" id="acf">
+  <div class="reveal">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <img src="images/logo.jpg" alt="ACF Performance" style="width:44px;height:44px;border-radius:6px">
+      <span class="kicker">A oficina por trás dos projetos</span>
+    </div>
+    <h2 class="h2" style="margin-bottom:16px">ACF PERFORMANCE</h2>
+    <p style="font:400 16px/1.7 Barlow,sans-serif;color:#b5b5b5;margin:0 0 24px;text-wrap:pretty">Estrutura completa de alta performance: dinamômetro próprio, equipe técnica e projetos personalizados do diagnóstico à entrega.</p>
+    <ul>
+      <li>· Dinamômetro de rolo</li><li>· Preparação completa</li><li>· Remap e calibração</li><li>· Diagnóstico avançado</li><li>· Projetos personalizados</li><li>· Equipe técnica dedicada</li>
+    </ul>
+    <a class="btn" href="#contato">Conheça a ACF Performance</a>
+  </div>
+  <img class="photo reveal" src="images/bmw.jpg" alt="Oficina ACF">
+</section>
+
+<section class="pad courses" id="cursos">
+  <div class="reveal">
+    <h2 class="h2">CONHECIMENTO QUE GERA RESULTADO</h2>
+    <p class="lead" style="max-width:560px;margin-bottom:36px">Cursos e workshops com a metodologia usada dentro da ACF — conhecimento prático de oficina, não teoria de apostila.</p>
+  </div>
+  <div class="course-grid reveal">
+    <div class="course">
+      <div class="lvl">Presencial · 16h · Intermediário</div>
+      <div class="name">ACERTO EM DINAMÔMETRO</div>
+      <p>Metodologia de acerto usada na ACF, do baseline ao mapa final.</p>
+      <a class="link-u" href="#contato">Saiba mais →</a>
+    </div>
+    <div class="course">
+      <div class="lvl">Online · 24h · Avançado</div>
+      <div class="name">CALIBRAÇÃO DE ECU</div>
+      <p>Mapas, logs e correções: calibração aplicada em projetos reais.</p>
+      <a class="link-u" href="#contato">Saiba mais →</a>
+    </div>
+    <div class="course">
+      <div class="lvl">Online · 8h · Iniciante</div>
+      <div class="name">FUNDAMENTOS DA PREPARAÇÃO</div>
+      <p>O que muda num motor preparado — e o que não pode faltar.</p>
+      <a class="link-u" href="#contato">Saiba mais →</a>
+    </div>
+  </div>
+</section>
+
+<section class="pad partners" id="parceiros">
+  <div class="kicker reveal" style="color:#9A9A9A;margin-bottom:28px">Marcas que rodam com a gente</div>
+  <div class="logos reveal">
+    <div>logo parceiro</div><div>logo parceiro</div><div>logo parceiro</div><div>logo parceiro</div><div>logo parceiro</div>
+  </div>
+  <h2 class="h2 reveal" style="font-size:36px;margin-bottom:20px">QUER COLOCAR SUA MARCA NOS PRÓXIMOS PROJETOS?</h2>
+  <div class="reveal" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+    <a class="btn" style="font-size:14px;padding:13px 24px" href="#contato">Seja um parceiro</a>
+    <a class="btn-outline" style="color:#F5F5F5" href="#contato">Baixar mídia kit</a>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="newsletter reveal">
+    <h2 class="h2" style="font-size:42px;margin-bottom:12px">ENTRE PARA A GARAGEM.</h2>
+    <p style="font:400 15px/1.6 Barlow,sans-serif;color:#b5a9a4;margin:0 0 26px">Receba novidades dos projetos, bastidores, eventos e conteúdos técnicos. Sem spam — só coisa boa.</p>
+    <form onsubmit="event.preventDefault();alert('Cadastro enviado! (conecte seu provedor de e-mail)')">
+      <input placeholder="Nome" required>
+      <input placeholder="E-mail" type="email" required>
+      <button class="btn" style="font-size:14px" type="submit">Quero participar</button>
+    </form>
+  </div>
+  <div class="commercial reveal">
+    <div class="kicker" style="margin-bottom:10px">Contato comercial</div>
+    <h2 class="h2" style="font-size:32px;margin-bottom:22px">PATROCÍNIO, MÍDIA, EVENTOS E PROJETOS</h2>
+    <form onsubmit="event.preventDefault();alert('Mensagem enviada! (conecte seu backend ou serviço de formulário)')">
+      <input placeholder="Nome" required>
+      <input placeholder="Empresa">
+      <input placeholder="E-mail" type="email" required>
+      <input placeholder="WhatsApp">
+      <input class="span2" placeholder="Assunto">
+      <textarea placeholder="Mensagem" rows="3"></textarea>
+      <div class="span2" style="display:flex;gap:10px">
+        <button class="btn" style="font-size:13px;padding:13px 22px" type="submit">Enviar mensagem</button>
+        <a class="wa" href="https://wa.me/5541999999999" target="_blank" rel="noopener">WhatsApp →</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="brand" style="margin-bottom:12px"><img src="images/logo.jpg" alt="ACF" style="width:32px;height:32px"><span style="font-size:17px">RICARDINHO <b>ACF</b></span></div>
+      <p style="font:400 13px/1.6 Barlow,sans-serif;color:#777;max-width:300px;margin:0">Projetos, acertos e conteúdo técnico direto da oficina. Potência com engenharia.</p>
+    </div>
+    <div class="foot-col"><span>Navegação</span><a href="#projetos">Projetos</a><a href="#videos">Vídeos</a><a href="#sobre">Sobre</a><a href="#cursos">Cursos</a></div>
+    <div class="foot-col"><span>Redes</span><a href="https://youtube.com/@acfperformance" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/media.acf/" target="_blank" rel="noopener">Instagram</a><a href="#topo">TikTok</a></div>
+    <div class="foot-col"><span>Comercial</span><a href="#contato">Contato</a><a href="#acf">ACF Performance</a><a href="#topo">Política de privacidade</a></div>
+  </div>
+  <div class="copy">© 2026 Ricardinho ACF — todos os direitos reservados</div>
+</footer>
+
+<script>
+// mobile menu
+const btn=document.getElementById('menuBtn'),menu=document.getElementById('menu');
+btn.addEventListener('click',()=>menu.classList.toggle('open'));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// animated counters
+const fmt=(n)=>n.toLocaleString('pt-BR');
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;cio.unobserve(e.target);
+  const el=e.target,end=+el.dataset.count,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'',usePt=el.dataset.format==='pt';
+  const t0=performance.now(),dur=1400;
+  const tick=(t)=>{const p=Math.min((t-t0)/dur,1),v=Math.round(end*(1-Math.pow(1-p,3)));
+    el.textContent=pre+(usePt?fmt(v):v)+suf;if(p<1)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+</script>
+</body>
+</html>
